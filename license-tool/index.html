@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cicada License Generator</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0B0E0D;
+      color: #EDEAE0;
+      min-height: 100vh;
+      padding: 48px 24px;
+    }
+
+    .container { max-width: 640px; margin: 0 auto; }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      color: #F4F1E7;
+      margin-bottom: 4px;
+    }
+    .sub {
+      font-size: 13px;
+      color: #787971;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(29,34,31,0.78) 0%, rgba(22,26,24,0.88) 100%);
+      border: 1px solid rgba(232,228,216,0.08);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #3F8B7E;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4E4F48;
+      margin-bottom: 6px;
+      margin-top: 16px;
+    }
+    label:first-of-type { margin-top: 0; }
+
+    input, select {
+      width: 100%;
+      background: rgba(11,14,13,0.5);
+      border: 1px solid rgba(232,228,216,0.08);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: #EDEAE0;
+      outline: none;
+    }
+    input::placeholder { color: #4E4F48; }
+    input:focus, select:focus { border-color: rgba(63,139,126,0.4); }
+    select option { background: #161A18; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      background: #3F8B7E;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: #4B9B8E; }
+    button:disabled { background: #2a4a45; cursor: not-allowed; }
+
+    .output {
+      display: none;
+      margin-top: 16px;
+    }
+    .output.visible { display: block; }
+
+    .key-box {
+      background: rgba(11,14,13,0.7);
+      border: 1px solid rgba(63,139,126,0.2);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 12px;
+      color: #3F8B7E;
+      word-break: break-all;
+      cursor: pointer;
+      user-select: all;
+      transition: border-color 0.15s;
+    }
+    .key-box:hover { border-color: rgba(63,139,126,0.5); }
+
+    .copy-hint {
+      font-size: 11px;
+      color: #4E4F48;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .meta-item {
+      flex: 1;
+      background: rgba(11,14,13,0.5);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .meta-item .ml { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #4E4F48; margin-bottom: 4px; }
+    .meta-item .mv { font-size: 13px; color: #EDEAE0; }
+
+    .warning {
+      background: rgba(201, 123, 115, 0.08);
+      border: 1px solid rgba(201, 123, 115, 0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: #C97B73;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .keypair-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4E4F48;
+      flex-shrink: 0;
+    }
+    .dot.green { background: #7FB89A; box-shadow: 0 0 8px rgba(127,184,154,0.4); }
+
+    .pubkey-export {
+      font-size: 11px;
+      font-family: monospace;
+      color: #4E4F48;
+      word-break: break-all;
+      margin-top: 8px;
+      padding: 10px;
+      background: rgba(11,14,13,0.5);
+      border-radius: 8px;
+      display: none;
+    }
+    .pubkey-export.visible { display: block; }
+
+    #copyPubBtn {
+      background: transparent;
+      border: 1px solid rgba(232,228,216,0.1);
+      color: #787971;
+      margin-top: 8px;
+      padding: 8px;
+      font-size: 12px;
+    }
+    #copyPubBtn:hover { background: rgba(232,228,216,0.04); color: #EDEAE0; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Cicada</h1>
+  <p class="sub">License Key Generator · keep this tool private</p>
+
+  <!-- Key pair setup -->
+  <div class="card">
+    <h2>Signing Key</h2>
+    <div class="keypair-status">
+      <div class="dot" id="keyDot"></div>
+      <span id="keyStatus">No signing key found.</span>
+    </div>
+    <button id="genKeyBtn" onclick="generateKeypair()">Generate new signing keypair</button>
+    <p style="font-size:11px;color:#4E4F48;margin-top:8px;">
+      Only do this once. The private key is stored in this browser's localStorage.
+      The public key goes into the Cicada app source.
+    </p>
+    <div id="pubkeyDisplay" class="pubkey-export"></div>
+    <button id="copyPubBtn" style="display:none" onclick="copyPubkey()">Copy public key</button>
+  </div>
+
+  <!-- Generate license -->
+  <div class="card">
+    <h2>Generate License</h2>
+
+    <div class="warning">
+      Never share the private key or this tool. Each key you generate is cryptographically
+      signed and verified by the app against the embedded public key.
+    </div>
+
+    <label>Customer email</label>
+    <input type="email" id="email" placeholder="customer@example.com" />
+
+    <div class="row">
+      <div>
+        <label>License tier</label>
+        <select id="tier">
+          <option value="solo">Solo</option>
+          <option value="studio">Studio</option>
+          <option value="agency">Agency</option>
+        </select>
+      </div>
+      <div>
+        <label>Expires (optional)</label>
+        <input type="date" id="expiry" />
+      </div>
+    </div>
+
+    <label>Seats</label>
+    <input type="number" id="seats" value="1" min="1" max="999" />
+
+    <button id="generateBtn" onclick="generateLicense()" disabled>Generate license key</button>
+  </div>
+
+  <!-- Output -->
+  <div class="output" id="output">
+    <div class="card">
+      <h2>License Key</h2>
+      <div class="key-box" id="licenseKey" onclick="copyKey()"></div>
+      <p class="copy-hint">Click to copy</p>
+      <div class="meta-row">
+        <div class="meta-item"><div class="ml">Customer</div><div class="mv" id="metaEmail"></div></div>
+        <div class="meta-item"><div class="ml">Tier</div><div class="mv" id="metaTier"></div></div>
+        <div class="meta-item"><div class="ml">Seats</div><div class="mv" id="metaSeats"></div></div>
+        <div class="meta-item"><div class="ml">Expires</div><div class="mv" id="metaExpiry"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let privateKey = null;
+let publicKey = null;
+const STORAGE_KEY = 'cicada_signing_keypair';
+
+async function init() {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored) {
+    try {
+      const { privateJwk, publicJwk } = JSON.parse(stored);
+      privateKey = await crypto.subtle.importKey(
+        'jwk', privateJwk,
+        { name: 'ECDSA', namedCurve: 'P-256' },
+        false, ['sign']
+      );
+      publicKey = await crypto.subtle.importKey(
+        'jwk', publicJwk,
+        { name: 'ECDSA', namedCurve: 'P-256' },
+        true, ['verify']
+      );
+      setKeyStatus(true, publicJwk);
+    } catch {
+      setKeyStatus(false);
+    }
+  } else {
+    setKeyStatus(false);
+  }
+}
+
+function setKeyStatus(ok, pubJwk) {
+  document.getElementById('keyDot').className = 'dot' + (ok ? ' green' : '');
+  document.getElementById('keyStatus').textContent = ok
+    ? 'Signing key loaded.'
+    : 'No signing key found. Generate one above.';
+  document.getElementById('generateBtn').disabled = !ok;
+
+  if (ok && pubJwk) {
+    const pubStr = btoa(JSON.stringify(pubJwk));
+    document.getElementById('pubkeyDisplay').textContent = pubStr;
+    document.getElementById('pubkeyDisplay').classList.add('visible');
+    document.getElementById('copyPubBtn').style.display = 'block';
+  }
+}
+
+async function generateKeypair() {
+  const pair = await crypto.subtle.generateKey(
+    { name: 'ECDSA', namedCurve: 'P-256' },
+    true, ['sign', 'verify']
+  );
+  const privateJwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
+  const publicJwk = await crypto.subtle.exportKey('jwk', pair.publicKey);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ privateJwk, publicJwk }));
+  privateKey = pair.privateKey;
+  publicKey = pair.publicKey;
+  setKeyStatus(true, publicJwk);
+}
+
+async function generateLicense() {
+  if (!privateKey) return;
+
+  const email = document.getElementById('email').value.trim();
+  const tier = document.getElementById('tier').value;
+  const expiry = document.getElementById('expiry').value || null;
+  const seats = parseInt(document.getElementById('seats').value, 10) || 1;
+
+  if (!email) { alert('Enter a customer email.'); return; }
+
+  const payload = {
+    email,
+    tier,
+    seats,
+    expiry,
+    issued: new Date().toISOString().split('T')[0],
+    id: crypto.randomUUID(),
+  };
+
+  const payloadBytes = new TextEncoder().encode(JSON.stringify(payload));
+  const sigBytes = await crypto.subtle.sign(
+    { name: 'ECDSA', hash: 'SHA-256' },
+    privateKey,
+    payloadBytes
+  );
+
+  const key = btoa(JSON.stringify(payload)) + '.' + btoa(String.fromCharCode(...new Uint8Array(sigBytes)));
+
+  document.getElementById('licenseKey').textContent = key;
+  document.getElementById('metaEmail').textContent = email;
+  document.getElementById('metaTier').textContent = tier.charAt(0).toUpperCase() + tier.slice(1);
+  document.getElementById('metaSeats').textContent = seats;
+  document.getElementById('metaExpiry').textContent = expiry || 'Never';
+  document.getElementById('output').classList.add('visible');
+}
+
+function copyKey() {
+  const text = document.getElementById('licenseKey').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    document.querySelector('.copy-hint').textContent = 'Copied!';
+    setTimeout(() => document.querySelector('.copy-hint').textContent = 'Click to copy', 1500);
+  });
+}
+
+function copyPubkey() {
+  const text = document.getElementById('pubkeyDisplay').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    document.getElementById('copyPubBtn').textContent = 'Copied!';
+    setTimeout(() => document.getElementById('copyPubBtn').textContent = 'Copy public key', 1500);
+  });
+}
+
+init();
+</script>
+</body>
+</html>

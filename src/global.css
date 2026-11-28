@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+@theme {
+  /* Deep warm charcoal — Private members' club after dark */
+  --color-bg-primary: #0B0E0D;
+  --color-bg-secondary: #111513;
+  --color-bg-surface: #161A18;
+  --color-bg-elevated: #1D221F;
+  --color-bg-hover: #242A26;
+  --color-bg-active: #2C322D;
+  --color-bg-paper: #F2EFE7;
+
+  /* Borders — hairline precision */
+  --color-border-subtle: rgba(232, 228, 216, 0.06);
+  --color-border-default: rgba(232, 228, 216, 0.1);
+  --color-border-strong: rgba(232, 228, 216, 0.18);
+  --color-border-rule: rgba(232, 228, 216, 0.14);
+
+  /* Text — bone, porcelain, lime wash */
+  --color-text-primary: #EDEAE0;
+  --color-text-display: #F4F1E7;
+  --color-text-secondary: #A8AA9F;
+  --color-text-tertiary: #787971;
+  --color-text-quaternary: #4E4F48;
+  --color-text-inverse: #0B0E0D;
+
+  /* Accent — Forest teal, more depth than Ripple's original */
+  --color-accent: #3F8B7E;
+  --color-accent-soft: #5DA89B;
+  --color-accent-hover: #4B9B8E;
+  --color-accent-subtle: rgba(63, 139, 126, 0.14);
+  --color-accent-whisper: rgba(63, 139, 126, 0.05);
+  --color-accent-glow: rgba(93, 168, 155, 0.28);
+
+  /* Warm amber — for rare emphasis (CTAs, marginalia) */
+  --color-amber: #D8B579;
+  --color-amber-subtle: rgba(216, 181, 121, 0.1);
+
+  /* Ink — deepest possible accent */
+  --color-ink: #0B0E0D;
+
+  /* Platforms — refined for dark-editorial */
+  --color-linkedin: #4A8ECF;
+  --color-facebook: #5E92E8;
+  --color-twitter: #EDEAE0;
+  --color-instagram: #D4798E;
+  --color-tiktok: #6FC7B8;
+
+  --color-success: #7FB89A;
+  --color-warning: #D8B579;
+  --color-error: #C97B73;
+
+  /* Typography */
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Timing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" 1, "ss02" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.003em;
+}
+
+/* Aurora: warm teal + amber wash, softer than before */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 90% 60% at 12% -10%, rgba(63, 139, 126, 0.12), transparent 58%),
+    radial-gradient(ellipse 50% 40% at 100% 55%, rgba(216, 181, 121, 0.05), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 50% 130%, rgba(63, 139, 126, 0.07), transparent 60%);
+}
+
+/* Film grain texture — SVG noise, subtle but present */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Titlebar drag */
+.titlebar-drag { -webkit-app-region: drag; }
+.titlebar-no-drag { -webkit-app-region: no-drag; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 228, 216, 0.06);
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 228, 216, 0.14);
+}
+
+::selection {
+  background: var(--color-accent-subtle);
+  color: var(--color-text-display);
+}
+
+/* ───── Editorial type utilities ───── */
+
+/* Display serif — for hero moments */
+.font-display {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 360;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  letter-spacing: -0.012em;
+  line-height: 1.06;
+}
+
+/* Roman — upright Fraunces */
+.font-display-roman {
+  font-family: var(--font-serif);
+  font-weight: 360;
+  font-variation-settings: "opsz" 144, "SOFT" 40;
+  letter-spacing: -0.022em;
+  line-height: 1.02;
+}
+
+/* Body serif — smaller sizes, different optical size */
+.font-serif-body {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variation-settings: "opsz" 14, "SOFT" 50;
+  letter-spacing: 0;
+}
+
+/* Kicker — tiny uppercase label */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Roman numeral decoration */
+.numeral {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 360;
+  font-variation-settings: "opsz" 72, "SOFT" 60;
+  letter-spacing: -0.02em;
+  color: var(--color-text-quaternary);
+}
+
+/* Drop cap — editorial first letter */
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 360;
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  font-size: 4.2em;
+  line-height: 0.8;
+  float: left;
+  padding: 0.12em 0.12em 0 0;
+  color: var(--color-amber);
+}
+
+/* Hairline divider */
+.hairline {
+  height: 1px;
+  background: var(--color-border-rule);
+}
+.hairline-thick {
+  height: 1px;
+  background: linear-gradient(to right,
+    transparent,
+    var(--color-border-rule) 15%,
+    var(--color-border-rule) 85%,
+    transparent
+  );
+}
+
+/* Glass — crystal club lounge */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(29, 34, 31, 0.78) 0%,
+    rgba(22, 26, 24, 0.88) 100%
+  );
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(232, 228, 216, 0.08);
+  box-shadow:
+    0 1px 0 0 rgba(232, 228, 216, 0.05) inset,
+    0 28px 60px -32px rgba(0, 0, 0, 0.8);
+}
+
+.glass-subtle {
+  background: linear-gradient(
+    180deg,
+    rgba(36, 42, 38, 0.55) 0%,
+    rgba(29, 34, 31, 0.7) 100%
+  );
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(232, 228, 216, 0.07);
+  box-shadow: 0 1px 0 0 rgba(232, 228, 216, 0.04) inset;
+}
+
+/* Input focus */
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 3px rgba(63, 139, 126, 0.16);
+  transition: box-shadow 0.2s;
+}
+::placeholder { color: var(--color-text-quaternary); }
+
+/* ───── Animations ───── */
+@keyframes cursor-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+.cursor-pulse { animation: cursor-pulse 1.4s ease-in-out infinite; }
+
+@keyframes subtle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.float { animation: subtle-float 6s ease-in-out infinite; }
+
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+.typing-dot { animation: typing-dot 1.4s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal-1 { animation: reveal-up 0.7s var(--ease-out-expo) 0.05s both; }
+.reveal-2 { animation: reveal-up 0.7s var(--ease-out-expo) 0.15s both; }
+.reveal-3 { animation: reveal-up 0.7s var(--ease-out-expo) 0.25s both; }
+.reveal-4 { animation: reveal-up 0.7s var(--ease-out-expo) 0.35s both; }
+.reveal-5 { animation: reveal-up 0.7s var(--ease-out-expo) 0.45s both; }
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(232, 228, 216, 0.04), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s ease-in-out infinite;
+}
+
+/* Serif renders — apply optical sizing by size */
+h1, h2, .display { font-synthesis: none; }
