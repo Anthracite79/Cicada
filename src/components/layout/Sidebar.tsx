@@ -32,7 +32,7 @@ export function Sidebar({ activeView, onViewChange, onNewPost }: SidebarProps) {
 
       {/* Wordmark — serif initial */}
       <div className="mb-5 flex items-center justify-center w-10 h-10 rounded-2xl bg-accent/15">
-        <span className="font-display text-xl text-accent italic">P</span>
+        <span className="font-display text-xl text-accent italic">C</span>
       </div>
 
       {/* New post */}
