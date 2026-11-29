@@ -4,6 +4,8 @@
 <p align="center"><b>Write, plan and publish social posts with an AI partner at your side.</b></p>
 <p align="center">Free · Open source (MIT) · macOS</p>
 
+<p align="center"><img src="brand/screenshot.png" width="760" alt="Screenshot"></p>
+
 Cicada is a desktop social media composer and scheduler. Connect your accounts, talk ideas through with the built-in AI assistant, draft posts tuned to each platform, drop them on a calendar, and publish when the time comes.
 
 ## Who it's for
